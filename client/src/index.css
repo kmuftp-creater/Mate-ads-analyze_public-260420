@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 設計規範色盤 */
+@theme {
+  --color-brand: #4A90E2;
+  --color-brand-hover: #3A7BD5;
+  --color-brand-light: #E8F0FE;
+
+  --color-surface: #FFFFFF;
+  --color-page: #F5F7FA;
+  --color-border: #D1D5DB;
+  --color-text: #333333;
+  --color-text-secondary: #666666;
+
+  --color-success: #5AC8A5;
+  --color-error: #F06292;
+  --color-warning: #FFB74D;
+  --color-info: #4FC3F7;
+
+  /* 深色模式 */
+  --color-dark-bg: #1A1D23;
+  --color-dark-surface: #22262E;
+  --color-dark-border: #333840;
+  --color-dark-text: #E0E0E0;
+  --color-dark-text-secondary: #9CA3AF;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  color: var(--color-text);
+  background-color: var(--color-page);
+}
+
+.dark body,
+body:where(.dark *) {
+  color: var(--color-dark-text);
+  background-color: var(--color-dark-bg);
+}
